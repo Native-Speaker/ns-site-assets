@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GDPR taster | Native Speaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B0F7A;--ink:#141A2E;--muted:#46506A;--line:#E1E5EE;--red:#E10600;--ok:#0F7A3D;--okbg:#E3F4EA;--no:#B30500;--nobg:#FDE8E7}
+html,body{background:#fff}
+body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink)}
+h1,h2,h3,.btn,.chip,.tab{font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:600;font-size:14px;color:var(--red)}
+.tag::before{content:"";width:22px;height:3px;background:var(--red)}
+.steps{display:flex;gap:6px}
+.tab{font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;background:#F1F3F8;color:var(--muted)}
+.tab.on{background:var(--navy);color:#fff}
+h2{font-size:clamp(22px,3.2vw,28px);line-height:1.15;letter-spacing:-.01em;margin-bottom:6px;text-wrap:balance}
+.sub{color:var(--muted);margin-bottom:16px;text-wrap:pretty}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.q{font-weight:600;font-size:17px;margin-bottom:14px;text-wrap:pretty}
+.prog{font-size:13px;color:var(--muted);margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:48px}
+.opt:hover{border-color:#B9C0D2}
+.opt.sel{border-color:var(--navy);background:#F3F4FF}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt .box{flex:none;width:18px;height:18px;border:2px solid #9AA3B5;border-radius:4px}
+.opt.sel .box{background:var(--navy);border-color:var(--navy)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg);color:#0B4F28}
+.fb.bad{background:var(--nobg);color:#7A0400}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;min-height:44px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1.5px dashed #C9CFDC;border-radius:14px;min-height:60px;margin-bottom:14px;background:#FAFBFD}
+.chip{border:0;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;background:var(--navy);color:#fff;cursor:grab;min-height:40px;touch-action:none}
+.chip.picked{outline:3px solid var(--red);outline-offset:2px}
+.defs{display:grid;gap:8px}
+.def{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;min-height:56px}
+.def.over{border-color:var(--navy);background:#F3F4FF}
+.slot{min-height:40px;border:1.5px dashed #C9CFDC;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8A93A8;padding:0 6px}
+.slot .chip{cursor:pointer}
+.def.right{border-color:var(--ok);background:var(--okbg)}
+.def.right .slot .chip{background:var(--ok)}
+.def.wrong{border-color:var(--no);background:var(--nobg)}
+.def.wrong .slot .chip{background:var(--no)}
+.def p{font-size:15px;text-wrap:pretty}
+.def .fix{display:block;font-size:13px;color:#7A0400;margin-top:2px}
+.hint{font-size:13px;color:var(--muted);margin-bottom:10px}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.score div{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.score b{display:block;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:34px;color:var(--navy);line-height:1.1}
+.score span{font-size:14px;color:var(--muted)}
+.end{background:radial-gradient(120% 140% at 15% 20%,#0B0F7A 0%,#060845 45%,#020212 100%);color:#fff;border:0}
+.end h2{color:#fff}.end .sub{color:#C7CEDA}
+.end .score div{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
+.end .score b{color:#fff}.end .score span{color:#C7CEDA}
+.end .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+@media (max-width:560px){.def{grid-template-columns:1fr}.slot{justify-content:flex-start}.score{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="tag">GDPR taster · about 3 minutes</span>
+    <div class="steps" aria-hidden="true"><span class="tab" id="t1">1 Scenarios</span><span class="tab" id="t2">2 Jargon</span><span class="tab" id="t3">Score</span></div>
+  </div>
+  <div id="app" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var Q=[
+ {q:"A customer emails asking for a copy of all the personal data you hold on them. How long do you normally have to reply?",o:["72 hours","One month","40 days","90 days"],a:[1],e:"One month, extendable by two more for complex requests. 40 days was the old Irish rule before GDPR, and plenty of people still quote it."},
+ {q:"True or false: a work email address like john.murphy@company.ie is personal data.",o:["True","False"],a:[0],e:"True. If it identifies a person, it's personal data, even at work. A generic address like info@company.ie usually isn't."},
+ {q:"Which of these are special category data under GDPR? Choose all that apply.",o:["Health information","Bank account details","Trade union membership","Religious beliefs","Home address"],a:[0,2,3],m:true,e:"Health, trade union membership and religious beliefs are special category data. Bank details are sensitive, but surprisingly they aren't on the list."},
+ {q:"A staff laptop holding unencrypted customer records is stolen. If the breach puts people at risk, when must you tell the Data Protection Commission?",o:["Within 24 hours","Within 72 hours of becoming aware","Within one month","Only if a customer complains"],a:[1],e:"Within 72 hours of becoming aware of it. You must also log the breach internally, even if you decide not to report it."},
+ {q:"True or false: consent is the safest legal basis for processing your employees' data.",o:["True","False"],a:[1],e:"False. Because of the power imbalance at work, staff consent is rarely 'freely given'. Contract or legal obligation is usually the right basis."},
+ {q:"True or false: once you replace names with ID codes, the data is no longer personal data.",o:["True","False"],a:[1],e:"False. That's pseudonymisation, and the data is still personal if it can be linked back to people. Only truly anonymised data falls outside GDPR."},
+ {q:"What's the maximum fine for the most serious GDPR breaches?",o:["€1 million","€10 million or 2% of turnover","€20 million or 4% of global annual turnover, whichever is higher","There's no fixed maximum"],a:[2],e:"€20 million or 4% of global annual turnover, whichever is higher. Lesser breaches top out at €10 million or 2%."}
+];
+var J=[
+ ["Data controller","Decides why and how personal data is used."],
+ ["Data processor","Handles personal data only on someone else's instructions."],
+ ["Joint controllers","Two organisations that decide together why and how data is used, and share the responsibility."],
+ ["Data minimisation","Collecting only the personal data you actually need."],
+ ["Pseudonymisation","Swapping names for codes, so data can't be linked to a person without extra information kept separately."],
+ ["Special category data","Extra-sensitive data such as health, religion or ethnicity, which needs stronger protection."],
+ ["Subject access request","A person's request for a copy of the data you hold about them."],
+ ["Adequacy decision","An EU ruling that a country outside the EU protects data well enough for it to flow there freely."],
+ ["Legitimate interests assessment","A three-part test showing your business reason for using data outweighs the person's rights."],
+ ["Privacy by design and by default","Building data protection into a system from the start, with the most private settings switched on."]
+];
+var app=document.getElementById('app'),qi=0,qScore=0,jScore=0;
+function tabs(n){['t1','t2','t3'].forEach(function(id,i){document.getElementById(id).className='tab'+(i===n?' on':'')})}
+function h(t,c,html){var e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function size(){try{parent.postMessage({nsTaster:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)},'*')}catch(e){}}
+window.addEventListener('resize',size);
+
+function intro(){tabs(0);app.innerHTML='';
+ var c=h('div','card');
+ c.appendChild(h('h2',null,'How sharp is your GDPR?'));
+ c.appendChild(h('p','sub','Seven quick scenarios, then match ten terms to their meanings. Instant feedback on every answer, and a score at the end.'));
+ var b=h('button','btn','Start <span aria-hidden="true">&rarr;</span>');b.type='button';b.onclick=function(){qi=0;qScore=0;quiz()};
+ c.appendChild(b);app.appendChild(c);size()}
+
+function quiz(){tabs(0);app.innerHTML='';var d=Q[qi],sel=[],done=false;
+ var c=h('div','card');
+ c.appendChild(h('p','prog','Scenario '+(qi+1)+' of '+Q.length));
+ c.appendChild(h('p','q',esc(d.q)));
+ var opts=h('div','opts');var btns=[];
+ d.o.forEach(function(t,i){var b=h('button','opt',(d.m?'<span class="box" aria-hidden="true"></span>':'')+esc(t));b.type='button';
+  b.setAttribute('aria-pressed','false');
+  b.onclick=function(){if(done)return;
+   if(d.m){var k=sel.indexOf(i);if(k>-1)sel.splice(k,1);else sel.push(i);b.classList.toggle('sel');b.setAttribute('aria-pressed',String(k<0));check.disabled=!sel.length}
+   else{sel=[i];mark()}};
+  btns.push(b);opts.appendChild(b)});
+ c.appendChild(opts);
+ var fb=h('div','fb');c.appendChild(fb);
+ var row=h('div','row');var check=h('button','btn','Check answer');check.type='button';check.disabled=true;
+ var next=h('button','btn',(qi<Q.length-1?'Next scenario':'On to the jargon')+' <span aria-hidden="true">&rarr;</span>');next.type='button';next.style.display='none';
+ next.onclick=function(){qi++;if(qi<Q.length)quiz();else jargon()};
+ check.onclick=mark;
+ if(d.m)row.appendChild(check);row.appendChild(next);c.appendChild(row);
+ function mark(){done=true;var ok=sel.length===d.a.length&&sel.every(function(x){return d.a.indexOf(x)>-1});
+  if(ok)qScore++;
+  btns.forEach(function(b,i){b.classList.remove('sel');if(d.a.indexOf(i)>-1)b.classList.add('right');else if(sel.indexOf(i)>-1)b.classList.add('wrong')});
+  fb.className='fb show '+(ok?'good':'bad');fb.innerHTML='<b>'+(ok?'Correct.':'Not quite.')+'</b>'+esc(d.e);
+  check.style.display='none';next.style.display='';next.focus();size()}
+ app.appendChild(c);size()}
+
+function jargon(){tabs(1);app.innerHTML='';var picked=null,place={};
+ var c=h('div','card');
+ c.appendChild(h('h2',null,'GDPR jargon buster'));
+ c.appendChild(h('p','sub','Ten terms, some easy, some less so. Match each one to its meaning.'));
+ c.appendChild(h('p','hint','Drag a term onto its meaning, or tap a term and then tap the meaning.'));
+ var pool=h('div','pool');pool.setAttribute('aria-label','Terms');
+ var defs=h('div','defs');
+ var chips={};
+ shuffle(J.map(function(x,i){return i})).forEach(function(i){var ch=h('button','chip',esc(J[i][0]));ch.type='button';ch.draggable=true;ch.dataset.i=i;chips[i]=ch;
+  ch.onclick=function(e){e.stopPropagation();if(picked===ch){ch.classList.remove('picked');picked=null;return}if(picked)picked.classList.remove('picked');picked=ch;ch.classList.add('picked')};
+  ch.ondragstart=function(e){e.dataTransfer.setData('text/plain',i);picked=ch};
+  pool.appendChild(ch)});
+ var rows=[];
+ shuffle(J.map(function(x,i){return i})).forEach(function(i){var r=h('div','def');r.dataset.i=i;
+  var slot=h('div','slot','Drop here');var p=h('p',null,esc(J[i][1]));r.appendChild(slot);r.appendChild(p);
+  r.onclick=function(){if(picked)drop(picked,r)};
+  r.ondragover=function(e){e.preventDefault();r.classList.add('over')};r.ondragleave=function(){r.classList.remove('over')};
+  r.ondrop=function(e){e.preventDefault();r.classList.remove('over');var k=e.dataTransfer.getData('text/plain');drop(chips[k],r)};
+  rows.push(r);defs.appendChild(r)});
+ function drop(ch,r){var slot=r.querySelector('.slot');var old=slot.querySelector('.chip');if(old){pool.appendChild(old)}
+  Object.keys(place).forEach(function(k){if(place[k]===ch.dataset.i)delete place[k]});
+  slot.innerHTML='';slot.appendChild(ch);ch.classList.remove('picked');picked=null;place[r.dataset.i]=ch.dataset.i;
+  go.disabled=Object.keys(place).length<J.length;size()}
+ pool.ondragover=function(e){e.preventDefault()};pool.ondrop=function(e){e.preventDefault();var k=e.dataTransfer.getData('text/plain');var ch=chips[k];
+  Object.keys(place).forEach(function(x){if(place[x]===k){delete place[x];var s=rows.filter(function(r){return r.dataset.i===x})[0].querySelector('.slot');s.textContent='Drop here'}});pool.appendChild(ch);go.disabled=true};
+ c.appendChild(pool);c.appendChild(defs);
+ var row=h('div','row');var go=h('button','btn','Check my matches');go.type='button';go.disabled=true;
+ var fin=h('button','btn','See my score <span aria-hidden="true">&rarr;</span>');fin.type='button';fin.style.display='none';fin.onclick=score;
+ go.onclick=function(){jScore=0;rows.forEach(function(r){var got=place[r.dataset.i];var ok=got===r.dataset.i;if(ok)jScore++;r.classList.add(ok?'right':'wrong');r.onclick=null;
+   if(!ok){var p=r.querySelector('p');p.appendChild(h('span','fix','Answer: '+esc(J[r.dataset.i][0])))}});
+  pool.style.display='none';go.style.display='none';fin.style.display='';fin.focus();size()};
+ row.appendChild(go);row.appendChild(fin);c.appendChild(row);app.appendChild(c);size()}
+
+function score(){tabs(2);app.innerHTML='';var t=qScore+jScore,n=Q.length+J.length;
+ var msg=t>=15?'Impressive. You know your GDPR.':t>=10?'Solid. A few surprises in there, though.':'Plenty of surprises. That’s what good training is for.';
+ var c=h('div','card end');
+ c.appendChild(h('h2',null,esc(msg)));
+ c.appendChild(h('p','sub','This taster was built the way we build workplace training: real scenarios, instant feedback and a scored finish, all from a single link.'));
+ var s=h('div','score');s.innerHTML='<div><b>'+qScore+'/'+Q.length+'</b><span>Scenarios</span></div><div><b>'+jScore+'/'+J.length+'</b><span>Jargon</span></div>';c.appendChild(s);
+ var row=h('div','row');var a=h('a','btn','Talk to us about training like this <span aria-hidden="true">&rarr;</span>');a.href='https://nativespeaker.ie/comms-contact';a.target='_top';
+ var r=h('button','btn alt','Try again');r.type='button';r.onclick=intro;row.appendChild(a);row.appendChild(r);c.appendChild(row);app.appendChild(c);size()}
+
+intro();
+})();
+</script>
+</body>
+</html>
